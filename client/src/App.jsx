@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Alert, Button, Card, Container, Form, Navbar, Nav } from "react-bootstrap";
 import Login from "./Login";
+import ForgotPassword from "./ForgotPassword";
 import Dashboard from "./Dashboard";
 import useApiClient from "./hooks/useApiClient";
 import useOnMount from "./hooks/useOnMount";
@@ -12,12 +13,16 @@ const initialState = {
 };
 
 export default function App() {
-    const [page, setPage] = useState("signup"); // signup, login, dashboard
+    const [page, setPage] = useState("login"); // signup, login, forgot, dashboard
     const [form, setForm] = useState(initialState);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
     const api = useApiClient();
+
+    useEffect(() => {
+        window.history.replaceState(null, "", window.location.pathname);
+    }, [page]);
 
     useOnMount(() => {
         const token = localStorage.getItem("token");
@@ -80,7 +85,7 @@ export default function App() {
     };
 
     if (page === "dashboard") {
-        return <Dashboard onLogout={() => setPage("signup")} />;
+        return <Dashboard onLogout={() => setPage("login")} />;
     }
 
     if (page === "login") {
@@ -106,20 +111,30 @@ export default function App() {
                     onLoginSuccess={() => {
                         setPage("dashboard");
                     }}
+                    onSignup={() => {
+                        setPage("signup");
+                        setError("");
+                        setSuccess("");
+                    }}
+                    onForgotPassword={() => setPage("forgot")}
                 />
+            </div>
+        );
+    }
 
-                <div className="text-center mt-3">
-                    <button
-                        className="btn btn-link"
-                        onClick={() => {
-                            setPage("signup");
-                            setError("");
-                            setSuccess("");
-                        }}
-                    >
-                        Don't have an account? Sign up
-                    </button>
-                </div>
+    if (page === "forgot") {
+        return (
+            <div className="signup-page">
+                <Navbar className="top-nav" expand="md">
+                    <Container>
+                        <Navbar.Brand className="brand">MyWebLink</Navbar.Brand>
+                    </Container>
+                </Navbar>
+                <div className="blue-wave" aria-hidden="true" />
+                <ForgotPassword
+                    onBackToLogin={() => setPage("login")}
+                    onResetSuccess={() => setPage("login")}
+                />
             </div>
         );
     }

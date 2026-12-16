@@ -34,6 +34,16 @@ export default function useApiClient() {
         });
     }, [request]);
 
+    const resetPassword = useCallback(async ({ email, password, confirmPassword }) => {
+        return request("/reset-password", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ email, password, confirmPassword })
+        });
+    }, [request]);
+
     const getInbox = useCallback(async () => {
         return request("/mail/inbox", {
             method: "GET",
@@ -84,6 +94,7 @@ export default function useApiClient() {
     return {
         signup,
         login,
+        resetPassword,
         getInbox,
         getSentbox,
         sendMail,

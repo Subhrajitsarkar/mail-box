@@ -310,10 +310,13 @@ body {
     overflow-y: auto;
     border-bottom: 1px solid #e3e6ea;
     transition: all 0.2s ease;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
     background: white;
+}
+
+.editor-content [contenteditable="true"] {
+    min-height: 170px;
+    outline: none;
+    cursor: text;
 }
 
 .mail-item {

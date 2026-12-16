@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 import { sendMail, getInboxMails, getSentboxMails, getMailById, markAsRead, deleteMail } from "../models/mailModel.js";
-import { getSecretKey } from "../models/userModel.js";
+import { findUserByEmail, getSecretKey } from "../models/userModel.js";
 
 export const sendMailHandler = (req, res) => {
     try {
@@ -14,6 +14,10 @@ export const sendMailHandler = (req, res) => {
 
         if (!to || !subject || !body) {
             return res.status(400).json({ message: "To, subject, and body are required." });
+        }
+
+        if (!findUserByEmail(to)) {
+            return res.status(404).json({ message: "That recipient does not have an account in this app." });
         }
 
         const mail = sendMail({

@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { Alert, Button, Card, Container, Form } from "react-bootstrap";
 import useApiClient from "./hooks/useApiClient";
 
-export default function Login({ onLoginSuccess }) {
+export default function Login({ onLoginSuccess, onSignup, onForgotPassword }) {
     const [form, setForm] = useState({ email: "", password: "" });
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState("");
@@ -89,14 +89,14 @@ export default function Login({ onLoginSuccess }) {
                     </Form>
 
                     <div className="text-center mt-3">
-                        <a href="#forgot" className="forgot-link">
+                        <button type="button" className="forgot-link btn btn-link" onClick={onForgotPassword}>
                             Forgot password
-                        </a>
+                        </button>
                     </div>
                 </Card.Body>
             </Card>
 
-            <Button className="login-btn" variant="outline-secondary">
+            <Button className="login-btn" variant="outline-secondary" onClick={onSignup}>
                 Don't have an account? Sign up
             </Button>
         </Container>
